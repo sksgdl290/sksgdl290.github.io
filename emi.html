@@ -1,1 +1,24 @@
-
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EMI´STORE</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#15151a;color:#fff;font:16px -apple-system,Segoe UI,Roboto,sans-serif;text-align:center;padding:24px}</style>
+</head><body><div id="m">Abriendo EMI´STORE…</div>
+<script>
+/* Puerta de entrada: abre sola la versión más nueva que exista (emistore-v12.html, emistore-v13.html, ...) */
+(async function(){
+  var BASE=12, K="emi_ver", n=BASE;
+  try{ n=Math.max(BASE, parseInt(localStorage.getItem(K),10)||BASE); }catch(e){}
+  async function existe(v){
+    try{ var r=await fetch("emistore-v"+v+".html?t="+Date.now(),{method:"HEAD",cache:"no-store"}); return r.ok; }
+    catch(e){ return null; }
+  }
+  var ok=await existe(n);
+  if(ok===false && n>BASE){ n=BASE; ok=await existe(n); }
+  if(ok){ for(var i=0;i<30;i++){ if(await existe(n+1)) n++; else break; } }
+  if(ok===false){ document.getElementById("m").textContent="No se encontró la aplicación. Avisa al administrador."; return; }
+  try{ localStorage.setItem(K,String(n)); }catch(e){}
+  location.replace("emistore-v"+n+".html");
+})();
+</script></body></html>
